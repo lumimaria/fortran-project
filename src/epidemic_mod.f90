@@ -114,7 +114,7 @@ module epidemic_mod
         write(unit_id, "(i0)") m
         write(unit_id, "(a,i0,a,i0)") "#step ", step, " N=", n_grid
         do i = 1, m 
-            write(unit_id, '(i0,1x,f6.1,1x,f6.1,1x,i0)') i, real(walkers(i)%x), real(walkers(i)%y), walkers(i)%state
+            write(unit_id, '(i0,1x,f6.1,1x,f6.1,1x,f6.1)') walkers(i)%state, real(walkers(i)%x), real(walkers(i)%y), 0.0
         end do
     end subroutine write_xyz_step
 
