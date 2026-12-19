@@ -1,0 +1,8 @@
+*.o
+*.mod
+*.smod
+*.exe
+*.out
+*.a
+*.so
+build/
