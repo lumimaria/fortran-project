@@ -28,7 +28,7 @@ module epidemic_mod
         end do
 
         do i = 1, min(n_init_sick, m) + 1, min(n_init_sick + n_init_immune, m)
-            walker(i)%state = 3
+            walkers(i)%state = 3
         end do
     end subroutine init_walkers
 
@@ -63,16 +63,16 @@ module epidemic_mod
         real :: r
         integer, allocatable :: next_state(:)
 
-        m = size(walker)
+        m = size(walkers)
         allocate(next_state(m))
         next_state = walkers%state
 
         do i = 1, m 
-            if (walkers(i)%sate == 1) then
+            if (walkers(i)%state == 1) then
                 has_sick_neighbor = .false.
                 do j = 1, m 
-                    if (walkers(j)%sate == 2) then
-                        if (walkers(j)%satet == walkers(i)%satet .and. walkers(j)%y == walkers(i)%y) then
+                    if (walkers(j)%state == 2) then
+                        if (walkers(j)%state == walkers(i)%state .and. walkers(j)%y == walkers(i)%y) then
                             has_sick_neighbor = .true.
                             exit
                         end if
@@ -88,7 +88,7 @@ module epidemic_mod
             end if 
         end do
 
-        walkers%sate = next_state
+        walkers%state = next_state
         deallocate(next_state)
     end subroutine update_diseases
 
@@ -100,7 +100,7 @@ module epidemic_mod
         n_h = 0; n_s = 0; n_im = 0
         do i = 1, size(walkers)
             if (walkers(i)%state == 1) n_h = n_h + 1
-            if (walkers(i)%state == 2) n_2 = n_2 + 1
+            if (walkers(i)%state == 2) n_s = n_s + 1
             if (walkers(i)%state == 3) n_im = n_im + 1
         end do
     end subroutine count_states
